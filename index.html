@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RateTrack - Prototipo académico de apoyo a cotizaciones de transporte de Transport Col.">
+  <title>RateTrack | Transport Col</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <section id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark">RT</div>
+      <h1>RateTrack</h1>
+      <p class="brand-subtitle">TRANSPORT COL · COTIZACIONES</p>
+      <h2>Acceso al sistema</h2>
+      <label for="login-email">Correo electrónico</label>
+      <input id="login-email" type="email" placeholder="usuario@transportcol.com">
+      <label for="login-password">Contraseña</label>
+      <input id="login-password" type="password" placeholder="••••••••">
+      <button class="btn btn-primary full" data-page="dashboard">Ingresar al panel</button>
+      <p class="hint">Prototipo académico. El acceso es demostrativo y no valida credenciales.</p>
+    </div>
+  </section>
+
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark small">RT</div>
+        <div><strong>RateTrack</strong><small>TRANSPORT COL</small></div>
+      </div>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button data-page="dashboard" class="nav-item active">▦ <span>Panel general</span></button>
+        <button data-page="quote" class="nav-item">＋ <span>Nueva cotización</span></button>
+        <button data-page="routes" class="nav-item">⌁ <span>Rutas</span></button>
+        <button data-page="clients" class="nav-item">♙ <span>Clientes</span></button>
+        <button data-page="history" class="nav-item">◷ <span>Historial</span></button>
+        <button data-page="detail" class="nav-item">▤ <span>Detalle</span></button>
+        <button data-page="settings" class="nav-item">⚙ <span>Configuración</span></button>
+        <button data-page="video" class="nav-item">▶ <span>Video demostrativo</span></button>
+        <button data-page="login" class="nav-item nav-exit">↪ <span>Salir</span></button>
+      </nav>
+      <div class="sidebar-foot">RateTrack / Transport Col<br><span>Versión académica 1.0</span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Abrir menú">☰</button>
+        <div class="breadcrumbs">Transport Col <span>›</span> <strong id="breadcrumb">Panel general</strong></div>
+        <div class="topbar-right"><span class="status-dot"></span> Prototipo académico <span class="user-avatar">JP</span></div>
+      </header>
+
+      <div class="page-content">
+        <section id="page-dashboard" class="page active">
+          <div class="page-heading">
+            <div><h1>Panel general</h1><p>Resumen de cotizaciones y accesos principales.</p></div>
+            <button class="btn btn-primary" data-page="quote">＋ Crear cotización</button>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-label">Cotizaciones del mes</span><strong>132</strong><span class="stat-note">Dato ilustrativo</span></article>
+            <article class="stat-card"><span class="stat-label">Pendientes</span><strong>24</strong><span class="stat-note">Dato ilustrativo</span></article>
+            <article class="stat-card"><span class="stat-label">Clientes activos</span><strong>37</strong><span class="stat-note">Dato ilustrativo</span></article>
+          </div>
+          <div class="panel">
+            <div class="panel-heading"><div><h2>Actividad reciente</h2><p>Solicitudes de ejemplo</p></div><button class="btn btn-primary btn-sm" data-page="quote">＋ Nueva cotización</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Código</th><th>Cliente</th><th>Servicio</th><th>Estado</th><th>Acción</th></tr></thead>
+            <tbody><tr><td>COT-001</td><td>Institución Alfa</td><td>Escolar</td><td><span class="tag pending">Pendiente</span></td><td><button class="text-btn" data-page="detail">Ver detalle →</button></td></tr>
+            <tr><td>COT-002</td><td>Empresa Beta</td><td>Empresarial</td><td><span class="tag review">En revisión</span></td><td><button class="text-btn" data-page="detail">Ver detalle →</button></td></tr></tbody></table></div>
+          </div>
+          <div class="notice">Los indicadores y registros son ficticios y se utilizan únicamente para demostrar la interfaz.</div>
+        </section>
+
+        <section id="page-quote" class="page">
+          <div class="page-heading"><div><h1>Nueva cotización</h1><p>Ingreso de datos necesarios para estructurar una solicitud.</p></div></div>
+          <form id="quote-form">
+            <div class="panel form-panel">
+              <h2>1. Información del servicio</h2>
+              <div class="form-grid">
+                <div class="field"><label>Cliente</label><select><option>Seleccionar cliente</option><option>Institución Alfa</option><option>Empresa Beta</option></select></div>
+                <div class="field"><label>Tipo de servicio</label><select><option>Escolar</option><option>Empresarial</option><option>Turístico</option><option>Salud</option></select></div>
+                <div class="field"><label>Fecha del servicio</label><input type="date"></div>
+                <div class="field"><label>Tipo de vehículo</label><select><option>Bus</option><option>Buseta</option><option>Van</option><option>Automóvil</option></select></div>
+              </div>
+            </div>
+            <div class="panel form-panel">
+              <h2>2. Ruta y condiciones</h2>
+              <div class="form-grid">
+                <div class="field"><label>Origen</label><input placeholder="Ciudad / dirección"></div>
+                <div class="field"><label>Destino</label><input placeholder="Ciudad / dirección"></div>
+                <div class="field"><label>Distancia estimada (km)</label><input type="number" min="0" placeholder="Ej. 120"></div>
+                <div class="field"><label>Horas estimadas</label><input type="number" min="0" placeholder="Ej. 5.5"></div>
+                <div class="field"><label>Peajes y parqueaderos</label><input placeholder="Valor estimado"></div>
+                <div class="field"><label>Paradas adicionales</label><input type="number" min="0" placeholder="Cantidad"></div>
+                <div class="field"><label>Observaciones</label><textarea placeholder="Condiciones del servicio"></textarea></div>
+              </div>
+              <div class="actions"><button type="button" class="btn btn-secondary" data-page="routes">Consultar rutas</button><button type="submit" class="btn btn-primary">Ver resumen de cotización →</button></div>
+            </div>
+          </form>
+        </section>
+
+        <section id="page-routes" class="page">
+          <div class="page-heading"><div><h1>Gestión de rutas</h1><p>Consulta y organización de recorridos de referencia.</p></div><button class="btn btn-primary" data-page="quote">Usar en cotización →</button></div>
+          <div class="panel">
+            <div class="panel-heading"><h2>Rutas registradas</h2></div>
+            <div class="filter-row"><input id="route-search" placeholder="Buscar ruta o destino"><select id="route-type"><option value="">Todos los recorridos</option><option>Intermunicipal</option><option>Urbano</option></select></div>
+            <div class="table-wrap"><table><thead><tr><th>Ruta</th><th>Distancia estimada</th><th>Paradas</th><th>Acción</th></tr></thead><tbody id="routes-body">
+              <tr><td>Barranquilla – Cartagena</td><td>120 km*</td><td>1</td><td><button class="text-btn" data-page="quote">Seleccionar</button></td></tr>
+              <tr><td>Bogotá – Chía</td><td>30 km*</td><td>0</td><td><button class="text-btn" data-page="quote">Seleccionar</button></td></tr>
+              <tr><td>Medellín – Rionegro</td><td>45 km*</td><td>1</td><td><button class="text-btn" data-page="quote">Seleccionar</button></td></tr>
+            </tbody></table></div><p class="table-foot">*Distancias de ejemplo, no representan una medición de ruta.</p>
+          </div>
+        </section>
+
+        <section id="page-clients" class="page">
+          <div class="page-heading"><div><h1>Gestión de clientes</h1><p>Listado y ficha básica de clientes de muestra.</p></div><button class="btn btn-primary" id="add-client">＋ Crear cliente</button></div>
+          <div class="panel"><div class="panel-heading"><h2>Directorio</h2></div>
+            <div class="filter-row"><input id="client-search" placeholder="Buscar cliente o identificación"><select><option>Todos los segmentos</option><option>Escolar</option><option>Empresarial</option><option>Entidad gubernamental</option></select></div>
+            <div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Segmento</th><th>Contacto</th><th>Acción</th></tr></thead><tbody id="clients-body">
+              <tr><td>Institución Alfa</td><td>Escolar</td><td>contacto@ejemplo.com</td><td><button class="text-btn" data-page="quote">Nueva cotización</button></td></tr>
+              <tr><td>Empresa Beta</td><td>Empresarial</td><td>contacto@ejemplo.com</td><td><button class="text-btn" data-page="quote">Nueva cotización</button></td></tr>
+            </tbody></table></div>
+          </div>
+        </section>
+
+        <section id="page-history" class="page">
+          <div class="page-heading"><div><h1>Historial de cotizaciones</h1><p>Localización de solicitudes y consulta de su estado.</p></div></div>
+          <div class="panel"><div class="filter-row"><input id="history-search" placeholder="Buscar por código o cliente"><select id="history-status"><option value="">Todos los estados</option><option>Pendiente</option><option>En revisión</option></select></div>
+            <div class="table-wrap"><table><thead><tr><th>Código</th><th>Cliente</th><th>Fecha</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="history-body">
+              <tr><td>COT-001</td><td>Institución Alfa</td><td>Ejemplo</td><td>Pendiente</td><td><button class="text-btn" data-page="detail">Abrir →</button></td></tr>
+              <tr><td>COT-002</td><td>Empresa Beta</td><td>Ejemplo</td><td>En revisión</td><td><button class="text-btn" data-page="detail">Abrir →</button></td></tr>
+            </tbody></table></div>
+          </div>
+        </section>
+
+        <section id="page-detail" class="page">
+          <div class="page-heading"><div><h1>Detalle de cotización</h1><p>Vista conceptual de los datos y componentes del presupuesto.</p></div><span class="tag pending">Pendiente</span></div>
+          <div class="panel">
+            <div class="detail-grid"><div><span class="stat-label">Código / Cliente</span><strong>COT-001 · Institución Alfa</strong></div><div><span class="stat-label">Servicio / Vehículo</span><strong>Escolar · Bus</strong></div><div><span class="stat-label">Origen</span><strong>Barranquilla</strong></div><div><span class="stat-label">Destino</span><strong>Cartagena</strong></div></div>
+            <hr>
+            <h2>Desglose estimado</h2><div class="table-wrap"><table><thead><tr><th>Concepto</th><th>Referencia</th></tr></thead><tbody><tr><td>Distancia y tiempo</td><td>Según ruta configurada</td></tr><tr><td>Peajes y parqueaderos</td><td>Según condiciones del servicio</td></tr><tr><td>Recargos</td><td>Según política de cotización</td></tr><tr><td><strong>Total estimado</strong></td><td><strong>Por calcular en versión funcional</strong></td></tr></tbody></table></div>
+            <div class="notice">Este software es un prototipo académico; no genera precios, no guarda registros ni emite documentos comerciales.</div>
+            <div class="actions"><button class="btn btn-secondary" data-page="quote">← Editar solicitud</button><button class="btn btn-primary" data-page="history">Ver historial</button></div>
+          </div>
+        </section>
+
+        <section id="page-settings" class="page">
+          <div class="page-heading"><div><h1>Configuración</h1><p>Representación de parámetros de operación del sistema.</p></div></div>
+          <div class="panel form-panel"><h2>Parámetros de cotización</h2><div class="form-grid">
+            <div class="field"><label>Tarifa base por kilómetro</label><input placeholder="Valor de referencia"></div>
+            <div class="field"><label>Recargo horario</label><input placeholder="Porcentaje"></div>
+            <div class="field"><label>Impuestos aplicables</label><input placeholder="Según normativa vigente"></div>
+            <div class="field"><label>Moneda</label><select><option>Peso colombiano (COP)</option><option>USD</option></select></div>
+          </div><div class="notice">Los campos ilustran la estructura de la interfaz; no persisten cambios.</div><button class="btn btn-secondary" data-page="dashboard">← Volver al panel</button></div>
+        </section>
+
+        <section id="page-video" class="page">
+          <div class="page-heading"><div><h1>Video demostrativo</h1><p>Explicación de la creación y funcionamiento del prototipo web.</p></div></div>
+          <div class="panel video-panel">
+            <div class="video-placeholder"><div class="play-symbol">▶</div><h2>Video de presentación de RateTrack</h2><p>Inserta aquí el enlace de tu video de YouTube.</p></div>
+            <div class="field"><label for="video-url">URL o ID del video de YouTube</label><input id="video-url" placeholder="https://www.youtube.com/watch?v=..."></div>
+            <button class="btn btn-primary" id="load-video">Insertar video</button>
+            <div id="video-frame" class="video-frame hidden"></div>
+            <p class="hint">Graba tu pantalla mostrando las herramientas, el código y las funciones. Luego publica el video y coloca aquí su enlace.</p>
+          </div>
+        </section>
+      </div>
+      <footer class="footer">RateTrack / Transport Col · Prototipo académico · Datos demostrativos</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
